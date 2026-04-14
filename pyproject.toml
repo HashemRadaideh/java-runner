@@ -1,0 +1,36 @@
+[project]
+name = "runner"
+version = "0.1.0"
+description = "Java project run configuration exectutor"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "pylint-venv", "ruff", "build", "twine"]
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project.scripts]
+run = "bot.__main__:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[[tool.poetry.packages]]
+include = "bot"
+from = "src"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "UP", "B", "SIM", "I"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+markers = []
+testpaths = ["test"]

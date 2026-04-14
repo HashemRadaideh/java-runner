@@ -1,0 +1,7 @@
+.venv
+dist
+.ruff_cache
+__pycache__
+*.egg-info
+
+.run
